@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark Theme Default */
+  --bg-primary: #0B0F14;
+  --bg-secondary: #111827;
+  --bg-card: #151B23;
+  --bg-card-hover: #1C2430;
+  --bg-elevated: #18202C;
+
+  --border: #252D38;
+  --border-subtle: #1C2430;
+  --border-highlight: #3A4659;
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  --accent: #6366F1;
+  --accent-hover: #4F46E5;
+  --accent-muted: rgba(99, 102, 241, 0.15);
+
+  --success: #22C55E;
+  --success-muted: rgba(34, 197, 94, 0.15);
+
+  --warning: #F59E0B;
+  --warning-muted: rgba(245, 158, 11, 0.15);
+
+  --error: #EF4444;
+  --error-muted: rgba(239, 68, 68, 0.15);
+}
+
+.light {
+  /* Light Theme Overrides */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-elevated: #FFFFFF;
+
+  --border: #E2E8F0;
+  --border-subtle: #EDF2F7;
+  --border-highlight: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+
+  --accent: #6366F1;
+  --accent-hover: #4F46E5;
+  --accent-muted: rgba(99, 102, 241, 0.1);
+
+  --success: #16A34A;
+  --success-muted: rgba(22, 163, 74, 0.1);
+
+  --warning: #D97706;
+  --warning-muted: rgba(217, 119, 6, 0.1);
+
+  --error: #DC2626;
+  --error-muted: rgba(220, 38, 38, 0.1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252D38;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A4659;
+  }
+
+  /* Accessible focus rings */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Shiki code block styles */
+.shiki-container pre {
+  margin: 0;
+  padding: 1rem;
+  background-color: transparent !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.shiki-container code {
+  font-family: inherit;
+}
+
+/* Line highlight styles */
+.highlight-line {
+  background-color: rgba(99, 102, 241, 0.15);
+  display: inline-block;
+  width: 100%;
+  border-left: 3px solid #6366F1;
+  padding-left: calc(0.5rem - 3px);
+}
